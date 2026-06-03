@@ -9,9 +9,11 @@ on:
 
 jobs:
   macos:
-    # macos-13 is Intel (x86_64): the resulting .app runs on both Intel
-    # and Apple Silicon (via Rosetta 2) for the widest compatibility.
-    runs-on: macos-13
+    # macos-latest is Apple Silicon (arm64). The Intel macos-13 image was
+    # retired, so this is the reliably-available runner. The resulting .app
+    # is arm64 (runs on Apple Silicon Macs). For an Intel Mac, build locally
+    # with build_macos.sh, which matches your machine's architecture natively.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
