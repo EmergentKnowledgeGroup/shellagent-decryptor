@@ -46,3 +46,33 @@ jobs:
         with:
           name: ShellAgentDecryptor-Windows-exe
           path: dist/ShellAgentDecryptor.exe
+
+  # Publish both installers as a GitHub Release so they can be downloaded
+  # directly (release assets are served from a different CDN than the
+  # Actions artifact storage, which some networks block).
+  release:
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: ShellAgent Decryptor v1.0
+          body: |
+            Auto-built installers for the ShellAgent Decryptor.
+
+            - **macOS** `.dmg` — Apple Silicon (arm64). For an Intel Mac, build
+              locally with `build_macos.sh`.
+            - **Windows** `.exe` — single-file, no Python needed.
+
+            First macOS launch: right-click the app -> Open (it is unsigned).
+          files: |
+            artifacts/**/*.dmg
+            artifacts/**/*.exe
