@@ -1,0 +1,5 @@
+# Runtime: image preview in the GUI (CLI/core need nothing but the stdlib).
+Pillow>=10.0.0
+
+# Build-time only (packaging into .app/.dmg/.exe):
+pyinstaller>=6.0.0

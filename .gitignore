@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build / packaging output
+build/
+dist/
+*.spec
+.venv-build/
+.venv/
+
+# Decryption output + OS cruft
+decrypted/
+.DS_Store
+Thumbs.db

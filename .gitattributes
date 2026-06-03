@@ -1,0 +1,8 @@
+# Shell scripts MUST stay LF or they break on macOS/Linux (bad interpreter ^M).
+*.sh    text eol=lf
+# Keep CI YAML and these unix-y files LF too.
+*.yml   text eol=lf
+*.yaml  text eol=lf
+
+# Let Git auto-handle the rest.
+* text=auto
