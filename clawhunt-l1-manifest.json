@@ -1,0 +1,35 @@
+{
+  "name": "shellagent-decryptor-fixture-checksum-tests",
+  "version": "1.0.0",
+  "summary": "Adds synthetic encrypted fixtures and checksum-backed tests that verify deterministic decrypt output, wrong-key rejection, unsupported-format handling, and CLI/core output parity without private media.",
+  "interface": {
+    "type": "python-test-script",
+    "command": "python tests/check_fixture_checksums.py",
+    "inputs": [
+      "tests/fixtures/checksum-fixtures.json"
+    ],
+    "outputs": [
+      "stdout pass/fail report"
+    ]
+  },
+  "runtime": {
+    "language": "Python",
+    "python": ">=3.10",
+    "dependencies": "standard library only for checksum tests",
+    "safe_external_actions": "No private credentials, live accounts, network access, or destructive actions are required."
+  },
+  "acceptance": {
+    "smoke_command": "python tests/check_fixture_checksums.py",
+    "expected_output": "CHECKSUM FIXTURE TESTS PASSED",
+    "fixtures": [
+      "tests/fixtures/checksum-fixtures.json"
+    ]
+  },
+  "standardization": {
+    "reuse_level": "L1",
+    "protocol": "clawhunt-delivery-protocol",
+    "protocol_version": "0.1.0",
+    "public_safe": true,
+    "required_manifest_keys_present": true
+  }
+}

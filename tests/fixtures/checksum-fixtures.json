@@ -1,0 +1,20 @@
+{
+  "fixtures": [
+    {
+      "name": "tiny_png",
+      "encrypted_hex": "da382b2b614b7d6f6e7453682a3a21264b657930303234235b6a656c6cbcb3ff1d7453656d3b21351f1de55150b2342c636a656d1a4136deb8c27b656372653d0e2b3d9c7252b6",
+      "expected_ext": "png",
+      "expected_desc": "PNG image",
+      "expected_sha256": "60afee58e48339b99e03844a245e039ae57b3d82e9fbfffdea4be724fed56c09",
+      "expected_size": 71
+    },
+    {
+      "name": "unsupported_payload",
+      "encrypted_hex": "002020202000202020207e302d2130241b2a2b66757619671a3031393e046764",
+      "expected_ext": "bin",
+      "expected_desc": "Unknown format (wrong key, or file was not encrypted)",
+      "expected_sha256": "cdc6ac5eaf539d430b0633dc8376861347810bc53c0fcc3330289aa268698784",
+      "expected_size": 32
+    }
+  ]
+}

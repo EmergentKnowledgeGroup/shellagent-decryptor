@@ -76,5 +76,16 @@ right-click the app → **Open** (or run `xattr -cr "/Applications/ShellAgent De
 | `gui.py` | Tkinter desktop app (the packaged installer's entry point) |
 | `cli.py` | Command-line interface |
 | `selftest.py` | Verifies the round-trip exactly reverses the plugin's cipher |
+| `tests/check_fixture_checksums.py` | Verifies synthetic encrypted fixtures with SHA-256 checksums |
 | `build_macos.sh` / `build_windows.bat` | Local installer builders |
 | `.github/workflows/build.yml` | Cloud build of both installers |
+
+## Fixture checksum tests
+
+```bash
+python tests/check_fixture_checksums.py
+```
+
+The checksum test uses tiny synthetic encrypted fixtures, not private media. It
+verifies deterministic core decryption, file output, CLI output, wrong-key
+rejection, and unsupported-format handling.
